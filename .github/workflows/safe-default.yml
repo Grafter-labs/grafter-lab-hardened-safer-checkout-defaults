@@ -1,0 +1,19 @@
+name: Checkout safe default
+
+on:
+  pull_request_target:
+
+permissions:
+  contents: read
+
+jobs:
+  trusted-base-checkout:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout base repository default branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fixed marker
+        run: echo "GRAFTER_MARKER checkout-safe-default"

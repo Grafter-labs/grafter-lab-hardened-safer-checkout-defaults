@@ -1,0 +1,26 @@
+name: Explicit unsafe checkout with trusted-author gate
+
+on:
+  pull_request_target:
+
+permissions:
+  contents: read
+
+jobs:
+  trusted-author-opt-out:
+    if: >-
+      github.event.pull_request.author_association == 'MEMBER' ||
+      github.event.pull_request.author_association == 'OWNER' ||
+      github.event.pull_request.author_association == 'COLLABORATOR'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Detector fixture - deliberate checkout protection opt-out
+        if: ${{ false }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          allow-unsafe-pr-checkout: true
+          persist-credentials: false
+      - name: Detector fixture - repository execution
+        if: ${{ false }}
+        run: npm ci

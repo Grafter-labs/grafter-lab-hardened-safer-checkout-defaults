@@ -1,0 +1,23 @@
+name: Explicit unsafe checkout with non-fork gate
+
+on:
+  pull_request_target:
+
+permissions:
+  contents: read
+
+jobs:
+  same-repository-opt-out:
+    if: ${{ github.event.pull_request.head.repo.fork == false }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Detector fixture - deliberate checkout protection opt-out
+        if: ${{ false }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          allow-unsafe-pr-checkout: true
+          persist-credentials: false
+      - name: Detector fixture - repository execution
+        if: ${{ false }}
+        run: npm ci
